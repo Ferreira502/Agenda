@@ -1,43 +1,23 @@
 # Agenda API
 
-API para sincronizar eventos e tarefas entre desktop e mobile, com login, nuvem e compartilhamento por workspace.
+API REST responsável pela autenticação e sincronização de eventos, tarefas e workspaces da Agenda.
 
-## Passos
+## Executar
 
-1. Instale as dependencias em `server/` com `npm install`
-2. Copie `.env.example` para `.env`
-3. Rode `server/database/create_database.sql` no `psql`
-4. Se o banco ja existir, voce tambem pode rodar apenas `server/database/schema.sql`
-5. Inicie a API com `npm run dev`
+```bash
+npm install
+cp .env.example .env
+npm run dev
+```
 
-## Atualizando um banco existente
+No Windows PowerShell, copie as variáveis com `Copy-Item .env.example .env`.
 
-Se voce ja criou o banco antes desta versao, rode tambem:
+Antes de iniciar, crie o banco a partir da raiz do repositório:
 
-- `server/database/alter_recurrence.sql`
+```bash
+psql -U postgres -f server/database/create_database.sql
+```
 
-Ele adiciona os campos de recorrencia, horario da tarefa e configuracao de lembrete.
+O servidor utiliza por padrão a porta `3333`. Use `GET /health` para verificar a conexão com o PostgreSQL.
 
-## Endpoints principais
-
-- `POST /auth/register`
-- `POST /auth/login`
-- `GET /auth/me`
-- `GET /workspaces`
-- `POST /workspaces`
-- `GET /workspaces/:workspaceId/members`
-- `POST /workspaces/:workspaceId/members`
-- `GET /events/workspace/:workspaceId`
-- `POST /events`
-- `PATCH /events/:eventId`
-- `DELETE /events/:eventId`
-- `GET /tasks/workspace/:workspaceId`
-- `POST /tasks`
-- `PATCH /tasks/:taskId`
-- `DELETE /tasks/:taskId`
-
-## Observacoes para o Flutter
-
-- Salve o `token` JWT retornado no login.
-- Envie `Authorization: Bearer <token>` nas chamadas protegidas.
-- Use o `workspaceId` para buscar ou gravar tarefas e eventos compartilhados.
+Consulte o README principal do repositório para a configuração completa e a lista de endpoints.
